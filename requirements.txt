@@ -1,0 +1,5 @@
+dfbench[cuda13]==0.3.3
+torch==2.14.0
+h5py>=3.8
+matplotlib>=3.8
+jupyterlab>=4
