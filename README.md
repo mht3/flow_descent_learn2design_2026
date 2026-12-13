@@ -2,10 +2,9 @@
 
 Warm start and optimization code for the [Learn2Design 2026](https://www.learn2design2026.com/) competition. We have provided the weights for the warm start flow matching model [here](flow.pt?raw=true).
 
-![Guidance-scale ablation across ten Round 4 topologies. At the submitted weight of 1.5, mean best feasible loss falls from 2.06 to 0.81 after 25 Adam steps.](assets/guidance_scale.png)
-
-
 ![Flow paths from Gaussian noise to detector designs conditioned on topology and target loss](assets/flow_teaser.png)
+
+
 
 ## Install
 
@@ -26,7 +25,7 @@ Generate one warm start with the submitted checkpoint. The file contains the top
 python run_flow.py sample --topology-seed 23618854 --out warm_start.pt
 ```
 
-Run the Round 3 solver on the same topology for ten minutes and print its best feasible loss. The competition used four hours per topology.
+Run the warm start + optimizer on the same topology for ten minutes and print its best feasible loss. The competition used four hours per topology.
 
 ```bash
 python run_flow.py optimize --topology-seed 23618854 --seconds 600
@@ -39,3 +38,5 @@ python train_flow.py --dataset dataset.h5 --out flow_retrained.pt
 ```
 
 Use the notebook to time 512 samples at two target losses and watch the guidance curves update during Adam refinement. The default compares five weights on one topology with 32 proposals per weight and 25 Adam steps.
+![Guidance-scale ablation across ten Round 4 topologies. At the submitted weight of 1.5, mean best feasible loss falls from 2.06 to 0.81 after 25 Adam steps.](assets/guidance_scale.png)
+
