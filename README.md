@@ -37,4 +37,4 @@ To retrain, save the organizers’ corpus as `dataset.h5`. The command holds out
 python train_flow.py --dataset dataset.h5 --out flow_retrained.pt
 ```
 
-Open the notebook to sample a detector, take three Adam steps, and reproduce the guidance plot from recorded trajectories or rerun the ten-topology experiment. [Evaluate the flow](evaluate_flow.ipynb)
+Use the notebook to time 512 samples at two target losses and watch the guidance curves update during Adam refinement. The default compares five weights on one topology with 32 proposals per weight and 25 Adam steps. Set `poster_budget = True` to regenerate the ten-topology figure with 512 proposals per weight. [Evaluate the flow](evaluate_flow.ipynb)
