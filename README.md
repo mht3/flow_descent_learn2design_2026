@@ -1,10 +1,11 @@
 # Flow Descent for Gravitational-Wave Detector Design
 
-![Flow paths from Gaussian noise to detector designs conditioned on topology and target loss](assets/flow_teaser.png)
-
-Our ninth-place Learn2Design 2026 Round 3 solver screens 512 flow-generated designs, refines up to 16 with Adam, and restarts stalled trajectories from fresh samples or perturbed feasible designs. The final 10% of the time budget polishes the best designs found. [Download the submitted checkpoint (28 MiB)](flow.pt?raw=true).
+Warm start and optimization code for the [Learn2Design 2026](https://www.learn2design2026.com/) competition. We have provided the weights for the warm start flow matching model [here](flow.pt?raw=true).
 
 ![Guidance-scale ablation across ten Round 4 topologies. At the submitted weight of 1.5, mean best feasible loss falls from 2.06 to 0.81 after 25 Adam steps.](assets/guidance_scale.png)
+
+
+![Flow paths from Gaussian noise to detector designs conditioned on topology and target loss](assets/flow_teaser.png)
 
 ## Install
 
@@ -37,4 +38,4 @@ To retrain, save the organizers’ corpus as `dataset.h5`. The command holds out
 python train_flow.py --dataset dataset.h5 --out flow_retrained.pt
 ```
 
-Use the notebook to time 512 samples at two target losses and watch the guidance curves update during Adam refinement. The default compares five weights on one topology with 32 proposals per weight and 25 Adam steps. Set `poster_budget = True` to regenerate the ten-topology figure with 512 proposals per weight. [Evaluate the flow](evaluate_flow.ipynb)
+Use the notebook to time 512 samples at two target losses and watch the guidance curves update during Adam refinement. The default compares five weights on one topology with 32 proposals per weight and 25 Adam steps.
