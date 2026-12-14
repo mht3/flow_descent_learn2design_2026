@@ -17,7 +17,7 @@ conda activate flow-descent
 
 In an existing Python 3.12 environment, run `python -m pip install -r requirements.txt`.
 
-## Usage
+## Generating warm starts in seconds
 
 Generate one warm start with the submitted checkpoint. The file contains the topology, parameter names, unbounded logits, and bounded physical settings.
 
