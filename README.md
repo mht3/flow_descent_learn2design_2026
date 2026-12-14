@@ -1,6 +1,6 @@
 # Flow Descent for Gravitational-Wave Detector Design
 
-Warm start and optimization code for the [Learn2Design 2026](https://www.learn2design2026.com/) competition. We have provided the weights for the warm start flow matching model [here](flow.pt?raw=true). Benefits: use the warm start model on top of any optimization algorithm used in the Learn2Design competition. This provides substantial improvement over naive uniform random starts in the search space.
+Warm start and optimization code for the [Learn2Design 2026](https://www.learn2design2026.com/) competition. We have provided the weights for the warm start flow matching model [here](flow.pt?raw=true). Benefits: use the warm start model on top of any optimization algorithm used in the Learn2Design competition. This provides substantial improvement over naive uniform random starts in the search space. See the [poster](learn2design_poster.pdf) for a quick overview of the method.
 
 ![Flow paths from Gaussian noise to detector designs conditioned on topology and target loss](assets/flow_teaser.png)
 
